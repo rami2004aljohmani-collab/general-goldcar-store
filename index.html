@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجنرال & GOLD CAR | كل ما تحتاجه بمكان واحد</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #10192e;
+      --card-2: #16223d;
+      --gold: #e6b84c;
+      --gold-soft: rgba(230, 184, 76, 0.16);
+      --text: #f4f6fb;
+      --muted: #a5b2c9;
+      --border: rgba(230, 184, 76, 0.24);
+      --green: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #142242 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 13, 26, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 1.15rem; color: var(--gold); letter-spacing: 0.4px; }
+    .brand span { font-size: 0.8rem; color: var(--muted); }
+    .cart-btn {
+      background: var(--gold); color: #080d1a; border: none;
+      padding: 10px 16px; border-radius: 999px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .hero {
+      max-width: 1060px; margin: 22px auto 10px; padding: 28px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(22,34,61,0.95), rgba(12,19,36,0.95));
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); color: var(--gold); margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-gold { background: var(--gold); color: #080d1a; border-color: var(--gold); }
+    .btn-wa { background: var(--green); color: #07130c; border-color: var(--green); }
+    .container { max-width: 1060px; margin: 0 auto; padding: 14px 18px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; font-size: 0.9rem;
+    }
+    .chip.active { background: var(--gold); color: #080d1a; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .tag {
+      display: inline-block; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); margin-bottom: 8px; font-weight: 600;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .price { font-weight: 700; color: var(--gold); font-size: 1rem; }
+    .custom-box {
+      margin-top: 28px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px;
+    }
+    .custom-box h2 { color: var(--gold); margin-bottom: 6px; font-size: 1.25rem; }
+    .custom-box p { color: var(--muted); margin-bottom: 14px; font-size: 0.92rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0b1222; color: var(--text);
+      font-family: inherit;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; justify-content: flex-end; z-index: 60;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(410px, 100%); background: #0c1426; height: 100%;
+      border-right: 1px solid var(--border); padding: 20px;
+      display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+    }
+    .cart-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); cursor: pointer; font-weight: 700;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 32px; padding: 0 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>الجنرال & GOLD CAR</strong>
+      <span>كل ما تحتاجه بمكان واحد</span>
+    </div>
+    <button class="cart-btn" onclick="toggleCart(true)">
+      <span>السلة</span>
+      <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>الجنرال & GOLD CAR</h1>
+    <p>زينة السيارات والدراجات النارية، بوليش ألماني DTR متعدد المراحل، عزل حراري نانو سيراميك، فرش ملكي، وتصاميم فكتور كتر بلوتر.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="document.getElementById('customOrder').scrollIntoView({behavior:'smooth'})">طلب تصميم أو خدمة مخصصة</button>
+      <a class="btn btn-wa" href="https://wa.me/963996426063" target="_blank" rel="noopener">تواصل واتساب مباشر</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="productsGrid"></div>
+
+    <section class="custom-box" id="customOrder">
+      <h2>طلب خاص / فكتور كتر بلوتر</h2>
+      <p>اطلب قياساً محدداً للزجاج الخلفي أو الأبواب أو الدراجات النارية، وسيتم إرسال التفاصيل مباشرة إلى واتساب.</p>
+      <form id="customForm" onsubmit="sendCustomOrder(event)">
+        <div class="form-grid">
+          <input type="text" id="custName" placeholder="الاسم أو اسم الورشة" required />
+          <select id="custType">
+            <option value="فكتور كتر بلوتر (زجاج خلفي / أبواب)">فكتور كتر بلوتر (زجاج خلفي / أبواب)</option>
+            <option value="بوليش ألماني DTR">بوليش ألماني DTR</option>
+            <option value="عزل حراري نانو سيراميك">عزل حراري نانو سيراميك</option>
+            <option value="فرش ملكي وتنجيد">فرش ملكي وتنجيد</option>
+            <option value="إكسسوارات دراجات نارية - الجنرال">إكسسوارات دراجات نارية - الجنرال</option>
+          </select>
+        </div>
+        <div style="margin-top:12px;">
+          <textarea id="custNotes" placeholder="اكتب المقاسات، اللون (أبيض/أسود/ذهبي)، أو أي ملاحظات إضافية..." required></textarea>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-wa">إرسال الطلب عبر واتساب</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this) toggleCart(false)">
+    <aside class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:var(--gold);">سلة الطلبات</h3>
+        <button class="btn" onclick="toggleCart(false)">إغلاق</button>
+      </div>
+      <div id="cartItems" style="display:flex; flex-direction:column; gap:10px;"></div>
+      <div style="margin-top:auto; border-top:1px solid var(--border); padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:700;">
+          <span>الإجمالي التقديري</span>
+          <span id="cartTotal" style="color:var(--gold);">$0</span>
+        </div>
+        <button class="btn btn-wa" style="width:100%; justify-content:center;" onclick="checkoutWhatsApp()">إتمام الطلب على واتساب</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>الجنرال & GOLD CAR — واتساب: 963996426063</footer>
+
+  <script>
+    const PHONE = "963996426063";
+    const categories = ["الكل", "GOLD CAR", "الجنرال", "كتر بلوتر"];
+    const products = [
+      { id: 1, cat: "GOLD CAR", name: "بوليش ألماني DTR متعدد المراحل", desc: "إزالة الخدوش السطحية واستعادة اللمعة العميقة للهيكل.", price: 85 },
+      { id: 2, cat: "GOLD CAR", name: "عزل حراري أمريكي / نانو سيراميك", desc: "حماية فعالة من الحرارة والأشعة فوق البنفسجية مع وضوح عالٍ.", price: 120 },
+      { id: 3, cat: "GOLD CAR", name: "فرش ملكي وتنجيد مقاعد", desc: "تفصيل وتنجيد فاخر يحافظ على راحة ومظهر المقصورة.", price: 150 },
+      { id: 4, cat: "الجنرال", name: "إكسسوارات وديكورات دراجات نارية", desc: "قطع ومستلزمات مختارة للدراجات النارية بأداء عملي.", price: 45 },
+      { id: 5, cat: "كتر بلوتر", name: "ملصق زجاج خلفي فكتور جاهز للتفريغ", desc: "مجهز بخطوط قطع نظيفة وسهلة التفريغ (Weeding).", price: 25 },
+      { id: 6, cat: "كتر بلوتر", name: "ستيكرات أبواب وهوية جانبية", desc: "تصاميم حادة للسيارات والدراجات بفينيل عالي الثبات.", price: 30 }
+    ];
+
+    let activeCat = "الكل";
+    const cart = {};
+
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      el.innerHTML = categories.map(c =>
+        `<button class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const list = activeCat === "الكل" ? products : products.filter(p => p.cat === activeCat);
+      document.getElementById("productsGrid").innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <span class="tag">${p.cat}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="price-row">
+            <span class="price">$${p.price}</span>
+            <button class="btn btn-gold" onclick="addToCart(${p.id})">أضف للسلة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      const count = entries.reduce((sum, [, q]) => sum + q, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const itemsEl = document.getElementById("cartItems");
+      if (!entries.length) {
+        itemsEl.innerHTML = `<p style="color:var(--muted);">السلة فارغة حالياً.</p>`;
+        document.getElementById("cartTotal").textContent = "$0";
+        return;
+      }
+
+      let total = 0;
+      itemsEl.innerHTML = entries.map(([id, qty]) => {
+        const p = products.find(item => item.id === Number(id));
+        total += p.price * qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">${p.name}</div>
+              <div style="color:var(--muted); font-size:0.82rem;">$${p.price} × ${qty}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotal").textContent = `$${total}`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartBackdrop").classList.toggle("open", open);
+    }
+
+    function checkoutWhatsApp() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return alert("أضف خدمة أو منتجاً أولاً.");
+      let msg = "مرحباً الجنرال & GOLD CAR، أود طلب:\n";
+      let total = 0;
+      entries.forEach(([id, qty]) => {
+        const p = products.find(item => item.id === Number(id));
+        total += p.price * qty;
+        msg += `- ${p.name} (العدد: ${qty}) — $${p.price * qty}\n`;
+      });
+      msg += `الإجمالي التقديري: $${total}`;
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function sendCustomOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const type = document.getElementById("custType").value;
+      const notes = document.getElementById("custNotes").value.trim();
+      const msg = `طلب مخصص — الجنرال & GOLD CAR\nالاسم: ${name}\nالقسم: ${type}\nالتفاصيل: ${notes}`;
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderFilters();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
