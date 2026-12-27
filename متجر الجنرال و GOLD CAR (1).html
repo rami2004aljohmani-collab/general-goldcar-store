@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجنرال & GOLD CAR | كل ما تحتاجه بمكان واحد</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0B1F3A',
+                            dark: '#061224',
+                            light: '#132E54',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3D26B',
+                            dark: '#B08D26',
+                        },
+                        surface: '#F4F6F9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F4F6F9;
+            color: #0B1F3A;
+            scroll-behavior: smooth;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3D26B 50%, #B08D26 100%);
+        }
+        .navy-gradient {
+            background: linear-gradient(135deg, #061224 0%, #0B1F3A 60%, #132E54 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #F3D26B 0%, #D4AF37 60%, #B08D26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* تأثير انتقال ناعم للبطاقات */
+        .product-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -10px rgba(11, 31, 58, 0.16);
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F6F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0B1F3A;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-navy-dark">
+
+    <!-- ======================== الهيدر / شريط التنقل ======================== -->
+    <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-gold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار والاسم -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center shadow-md shadow-gold/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-navy-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="text-white font-extrabold text-lg sm:text-xl tracking-wide">
+                            الجنرال <span class="text-gold">&amp;</span> GOLD CAR
+                        </div>
+                        <div class="text-gold/80 text-[11px] sm:text-xs font-medium">كل ما تحتاجه بمكان واحد</div>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (سطح المكتب) -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-gray-200">
+                    <a href="#home" class="hover:text-gold transition-colors">الرئيسية</a>
+                    <a href="#products" onclick="setCategory('offers')" class="hover:text-gold transition-colors">العروض</a>
+                    <a href="#products" onclick="setCategory('car-decor')" class="hover:text-gold transition-colors">زينة السيارات</a>
+                    <a href="#products" onclick="setCategory('motorcycles')" class="hover:text-gold transition-colors">الدراجات النارية</a>
+                    <a href="#products" onclick="setCategory('plotter')" class="hover:text-gold transition-colors">ملصقات كتر بلوتر</a>
+                    <a href="#custom-order" class="hover:text-gold transition-colors">طلب مخصص</a>
+                </nav>
+
+                <!-- أزرار الهيدر: السلة والقائمة -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-navy-light hover:bg-gold hover:text-navy-dark text-white border border-gold/40 px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">السلة</span>
+                        <span id="cart-badge" class="bg-gold text-navy-dark text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+
+                    <!-- زر القائمة للجوال -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-navy-light text-gold border border-gold/30 hover:bg-gold hover:text-navy-dark transition-colors" aria-label="القائمة">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-dark border-t border-gold/20 px-4 py-4 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-gray-100 hover:bg-navy-light hover:text-gold font-semibold">الرئيسية</a>
+            <a href="#products" onclick="setCategory('offers'); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-gray-100 hover:bg-navy-light hover:text-gold font-semibold">العروض</a>
+            <a href="#products" onclick="setCategory('car-decor'); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-gray-100 hover:bg-navy-light hover:text-gold font-semibold">زينة السيارات</a>
+            <a href="#products" onclick="setCategory('motorcycles'); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-gray-100 hover:bg-navy-light hover:text-gold font-semibold">الدراجات النارية</a>
+            <a href="#products" onclick="setCategory('plotter'); toggleMobileMenu();" class="block px-3 py-2.5 rounded-lg text-gray-100 hover:bg-navy-light hover:text-gold font-semibold">ملصقات كتر بلوتر</a>
+            <a href="#custom-order" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-gold hover:bg-navy-light font-bold">طلب تصميم أو ملصق مخصص</a>
+        </div>
+    </header>
+
+    <!-- ======================== القسم الرئيسي (Hero) ======================== -->
+    <section id="home" class="navy-gradient relative overflow-hidden">
+        <!-- زخارف هندسية خلفية -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full border-[40px] border-gold"></div>
+            <div class="absolute -bottom-32 -right-20 w-[480px] h-[480px] rounded-full border-[2px] border-gold"></div>
+            <div class="absolute top-1/2 left-1/3 w-64 h-64 rounded-full bg-gold blur-3xl opacity-30"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-right">
+                    <span class="inline-flex items-center gap-2 bg-gold/15 border border-gold/40 text-gold-light px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                        وجهة الفخامة والعناية بالسيارات والدراجات
+                    </span>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+                        الجنرال <span class="gold-text-gradient">&amp; GOLD CAR</span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-bold text-gray-200 mt-3">
+                            كل ما تحتاجه بمكان واحد
+                        </span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        نقدّم لكم أرقى خدمات التلميع الألماني متعدد المراحل (<strong class="text-gold-light">DTR</strong>)، التظليل الحراري الأمريكي والنانو سيراميك، فرش وزينة السيارات الفاخرة، إكسسوارات الدراجات النارية، وتصاميم <strong class="text-gold-light">ملصقات الكتر بلوتر</strong> المقاومة للعوامل الجوية.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#products" class="w-full sm:w-auto gold-gradient text-navy-dark font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-gold/25 hover:brightness-110 transition-all text-center flex items-center justify-center gap-2">
+                            <span>تصفح المنتجات والعروض</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" onclick="openWhatsAppGeneral()" class="w-full sm:w-auto bg-white/10 hover:bg-emerald-600 text-white border border-white/25 hover:border-emerald-500 font-bold px-8 py-4 rounded-xl transition-all text-center flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 005.76 1.47h.01c6.56 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                            </svg>
+                            <span>اطلب الآن عبر واتساب</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة مميزات جانبية -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/5 backdrop-blur-sm border border-gold/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                            <h2 class="text-gold-light font-extrabold text-lg">لماذا الجنرال &amp; GOLD CAR؟</h2>
+                            <span class="text-xs bg-gold/20 text-gold-light px-3 py-1 rounded-full font-bold">جودة مضمونة</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-navy-dark/70 rounded-2xl p-4 border border-white/10">
+                                <div class="text-gold text-2xl font-black mb-1">DTR</div>
+                                <div class="text-white text-sm font-bold">تلميع ألماني أصلي</div>
+                                <div class="text-gray-400 text-xs mt-1">معالجة خدوش ولمعان مرآتي</div>
+                            </div>
+                            <div class="bg-navy-dark/70 rounded-2xl p-4 border border-white/10">
+                                <div class="text-gold text-2xl font-black mb-1">9H</div>
+                                <div class="text-white text-sm font-bold">تظليل ونانو سيراميك</div>
+                                <div class="text-gray-400 text-xs mt-1">عزل حراري وحماية UV</div>
+                            </div>
+                            <div class="bg-navy-dark/70 rounded-2xl p-4 border border-white/10">
+                                <div class="text-gold text-2xl font-black mb-1">VIP</div>
+                                <div class="text-white text-sm font-bold">فرش وزينة ملكية</div>
+                                <div class="text-gray-400 text-xs mt-1">للسيارات والدراجات النارية</div>
+                            </div>
+                            <div class="bg-navy-dark/70 rounded-2xl p-4 border border-white/10">
+                                <div class="text-gold text-2xl font-black mb-1">SVG</div>
+                                <div class="text-white text-sm font-bold">قص كتر بلوتر احترافي</div>
+                                <div class="text-gray-400 text-xs mt-1">فينيل عالي الثبات والدقة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== قسم المنتجات والتصفية ======================== -->
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-gold-dark font-bold text-sm tracking-wide">الكتالوج المتكامل</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-navy mt-1 mb-3">خدماتنا ومنتجاتنا المميزة</h2>
+            <p class="text-gray-600 text-sm sm:text-base">اختر القسم المناسب لك وأضف المنتجات مباشرة إلى السلة لإتمام طلبك بسهولة عبر واتساب.</p>
+        </div>
+
+        <!-- أزرار التصفية (Category Tabs) -->
+        <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+            <!-- يتم توليدها أو إدارتها عبر JS -->
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- يتم عرض المنتجات هنا ديناميكياً -->
+        </div>
+    </section>
+
+    <!-- ======================== قسم الطلب المخصص ======================== -->
+    <section id="custom-order" class="bg-white border-y border-gray-200 py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="navy-gradient rounded-3xl p-6 sm:p-10 shadow-2xl border border-gold/30 overflow-hidden relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-5 text-white">
+                        <span class="inline-block bg-gold/20 text-gold-light text-xs font-bold px-3 py-1 rounded-full mb-4">خدمة التفصيل والقص الخاص</span>
+                        <h2 class="text-2xl sm:text-3xl font-black mb-4 leading-snug">
+                            اطلب تصميماً أو ملصقاً مخصصاً
+                        </h2>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            هل لديك فكرة شعار، خط رياضي، عبارة للزجاج الخلفي، أو تجهيز خاص لسيارتك أو دراجتك؟ اكتب التفاصيل وأرسلها لنا مباشرة لتحديد السعر ومدة التنفيذ.
+                        </p>
+                        <ul class="space-y-3 text-sm text-gray-200">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-gold text-navy-dark flex items-center justify-center font-bold text-xs">✓</span>
+                                قص فيكتور كتر بلوتر بدقة عالية
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-gold text-navy-dark flex items-center justify-center font-bold text-xs">✓</span>
+                                فينيل مقاوم للحرارة والغسيل
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-gold text-navy-dark flex items-center justify-center font-bold text-xs">✓</span>
+                                معاينة سريعة قبل التنفيذ
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="custom-order-form" onsubmit="submitCustomOrder(event)" class="bg-white rounded-2xl p-6 sm:p-7 shadow-lg space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-navy mb-1.5">الاسم الكريم</label>
+                                    <input type="text" id="custom-name" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-navy mb-1.5">القسم / نوع الخدمة</label>
+                                    <select id="custom-category" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm bg-white">
+                                        <option value="ملصقات كتر بلوتر للسيارات">ملصقات كتر بلوتر للسيارات</option>
+                                        <option value="ملصقات وإكسسوارات دراجات نارية">ملصقات وإكسسوارات دراجات نارية</option>
+                                        <option value="تلميع ألماني / تظليل حراري">تلميع ألماني / تظليل حراري</option>
+                                        <option value="فرش وتلبيس مقاعد">فرش وتلبيس مقاعد</option>
+                                        <option value="طلب خاص آخر">طلب خاص آخر</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-navy mb-1.5">المقاس أو نوع السيارة / الدراجة</label>
+                                <input type="text" id="custom-size" placeholder="مثال: زجاج خلفي 60×20 سم أو دراجة رياضية" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-navy mb-1.5">وصف الفكرة أو الطلب</label>
+                                <textarea id="custom-details" rows="3" required placeholder="اكتب اللون المطلوب، النص، أو أي تفاصيل إضافية..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full gold-gradient text-navy-dark font-extrabold py-3.5 rounded-xl shadow-md hover:brightness-105 transition-all flex items-center justify-center gap-2">
+                                <span>إرسال الطلب عبر واتساب</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== الفوتر ======================== -->
+    <footer class="bg-navy-dark text-gray-300 pt-14 pb-8 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <!-- عن المتجر -->
+                <div>
+                    <div class="text-white font-black text-2xl mb-2">
+                        الجنرال <span class="text-gold">&amp;</span> GOLD CAR
+                    </div>
+                    <p class="text-gold text-sm font-bold mb-3">كل ما تحتاجه بمكان واحد</p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        مركز ومتجر متكامل لخدمات التلميع الألماني (DTR)، التظليل الحراري، زينة السيارات، إكسسوارات الدراجات النارية، وتصاميم الكتر بلوتر الاحترافية.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4 border-r-4 border-gold pr-3">روابط سريعة</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition-colors">الرئيسية</a></li>
+                        <li><a href="#products" onclick="setCategory('offers')" class="hover:text-gold transition-colors">عروض GOLD CAR</a></li>
+                        <li><a href="#products" onclick="setCategory('motorcycles')" class="hover:text-gold transition-colors">قسم الجنرال (دراجات نارية)</a></li>
+                        <li><a href="#products" onclick="setCategory('plotter')" class="hover:text-gold transition-colors">ملصقات كتر بلوتر</a></li>
+                        <li><a href="#custom-order" class="hover:text-gold transition-colors">طلب تصميم مخصص</a></li>
+                    </ul>
+                </div>
+
+                <!-- أوقات العمل والتواصل -->
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4 border-r-4 border-gold pr-3">أوقات العمل والتواصل</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-400 mb-5">
+                        <li><strong class="text-gray-200">السبت – الخميس:</strong> 9:00 صباحاً – 9:00 مساءً</li>
+                        <li><strong class="text-gray-200">الجمعة:</strong> حسب المواعيد المسبقة</li>
+                        <li><strong class="text-gray-200">الطلبات:</strong> متاحة يومياً عبر واتساب</li>
+                    </ul>
+                    <button onclick="openWhatsAppGeneral()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors shadow-md">
+                        <span>تواصل عبر واتساب الآن</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-gray-500">
+                © 2026 جميع الحقوق محفوظة لـ <span class="text-gold font-bold">الجنرال &amp; GOLD CAR</span> — نموذج واجهة تجريبية تفاعلية.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== سلة التسوق الجانبية (Drawer) ======================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-navy-dark/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- رأس السلة -->
+        <div class="bg-navy text-white px-6 py-5 flex items-center justify-between border-b-2 border-gold">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <h3 class="font-extrabold text-lg">سلة الطلبات</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-1.5 rounded-lg bg-white/10 hover:bg-gold hover:text-navy-dark transition-colors" aria-label="إغلاق السلة">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- محتوى السلة -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- العناصر تظهر هنا -->
+        </div>
+
+        <!-- تذييل السلة -->
+        <div class="border-t border-gray-200 bg-surface p-5 space-y-4">
+            <div class="flex items-center justify-between text-navy font-extrabold text-lg">
+                <span>الإجمالي التقديري:</span>
+                <span id="cart-total" class="text-gold-dark">0 $</span>
+            </div>
+            <p class="text-[11px] text-gray-500 leading-relaxed">
+                * المنتجات المسعّرة "حسب المقاس" أو "عرض سعر" يتم تأكيد تكلفتها النهائية عبر واتساب.
+            </p>
+            <button onclick="checkoutViaWhatsApp()" class="w-full gold-gradient text-navy-dark font-extrabold py-3.5 rounded-xl shadow-md hover:brightness-105 transition-all flex items-center justify-center gap-2">
+                <span>إتمام الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- إشعار عائم (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-navy text-white border border-gold px-5 py-3 rounded-xl shadow-2xl text-sm font-bold transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        تمت الإضافة إلى السلة بنجاح
+    </div>
+
+    <!-- ======================== الجافاسكريبت ======================== -->
+    <script>
+        // رقم الواتساب بالصيغة الدولية السورية (0996426063)
+        const WHATSAPP_NUMBER = "963996426063";
+
+        // الأقسام
+        const categories = [
+            { id: 'all', label: 'الكل' },
+            { id: 'offers', label: 'عروض GOLD CAR' },
+            { id: 'car-decor', label: 'زينة السيارات' },
+            { id: 'motorcycles', label: 'قسم الجنرال (دراجات)' },
+            { id: 'plotter', label: 'ملصقات كتر بلوتر' }
+        ];
+
+        // بيانات المنتجات والخدمات الستة
+        const products = [
+            {
+                id: 1,
+                title: 'عرض التلميع الألماني متعدد المراحل (DTR)',
+                category: 'offers',
+                badge: 'الأكثر طلباً',
+                price: 75,
+                priceLabel: '75 $ (حسب الحجم)',
+                description: 'إزالة الخدوش السطحية، استعادة عمق اللون، ولمعان فائق باستخدام منتجات DTR الألمانية عالية الجودة.',
+                icon: `<svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>`
+            },
+            {
+                id: 2,
+                title: 'تظليل حراري أمريكي ونانو سيراميك',
+                category: 'offers',
+                badge: 'عزل وحماية',
+                price: 90,
+                priceLabel: '90 $ (حسب الفئة)',
+                description: 'عزل حراري ممتاز وحماية من الأشعة فوق البنفسجية مع خصوصية ووضوح عالٍ للرؤية ليلاً ونهاراً.',
+                icon: `<svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>`
+            },
+            {
+                id: 3,
+                title: 'فرش ملكي وتلبيس مقاعد فخم',
+                category: 'car-decor',
+                badge: 'تفصيل VIP',
+                price: 0,
+                priceLabel: 'حسب النوع والموديل',
+                description: 'خامات متينة وتفصيل دقيق يضيف لمسة فخامة وراحة لداخلية سيارتك بمختلف الألوان والتصاميم.',
+                icon: `<svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="10" rx="3"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/><path d="M8 20v2M16 20v2"/></svg>`
+            },
+            {
+                id: 4,
+                title: 'ملصقات كتر بلوتر للسيارات (خطوط وشعارات)',
+                category: 'plotter',
+                badge: 'فينيل ألماني',
+                price: 15,
+                priceLabel: 'تبدأ من 15 $',
+                description: 'تصاميم فينيل نظيفة ومقاومة للعوامل الجوية للزجاج الخلفي والأبواب، متوفرة بعدة ألوان ومقاسات.',
+                icon: `<svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-16 12 4-4 12H4z"/><path d="M9 11l6 2"/></svg>`
+            },
+            {
+                id: 5,
+                title: 'إكسسوارات وزينة الدراجات النارية (الجنرال)',
+                category: 'motorcycles',
+                badge: 'قسم الجنرال',
+                price: 20,
+                priceLabel: 'تبدأ من 20 $',
+                description: 'تشكيلة متنوعة من إكسسوارات الدراجات، الإضاءات، والملصقات المصممة خصيصاً للخزان والرفارف.',
+                icon: `<svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17.5" r="3.5"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M10 17.5h4l2-7h-5l-2 3.5H6.5"/><path d="M14 7h4"/></svg>`
+            },
+            {
+                id: 6,
+                title: 'اطلب تصميم أو ملصق مخصص',
+                category: 'plotter',
+                badge: 'طلب خاص',
+                price: 0,
+                priceLabel: 'عرض سعر عبر واتساب',
+                description: 'أرسل فكرتك أو شعارك مع المقاس المطلوب، وسيتم تجهيزه للقص أو الطباعة بجودة عالية.',
+                icon: `<svg class="w-12 h-12 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`
+            }
+        ];
+
+        let activeCategory = 'all';
+        let cart = [];
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTabs();
+            renderProducts();
+            updateCartUI();
+        });
+
+        // رسم أزرار الأقسام
+        function renderTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat.id;
+                return `
+                    <button onclick="setCategory('${cat.id}')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${
+                        isActive
+                            ? 'bg-navy text-gold shadow-md border border-gold'
+                            : 'bg-white text-navy border border-gray-200 hover:border-gold hover:bg-gold/10'
+                    }">
+                        ${cat.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // تغيير القسم
+        function setCategory(catId) {
+            activeCategory = catId;
+            renderTabs();
+            renderProducts();
+        }
+
+        // رسم شبكة المنتجات
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = activeCategory === 'all'
+                ? products
+                : products.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="product-card bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col">
+                    <!-- رأس البطاقة البصري -->
+                    <div class="navy-gradient p-6 flex items-center justify-between relative">
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-gold/30 flex items-center justify-center backdrop-blur-sm">
+                            ${p.icon}
+                        </div>
+                        <span class="bg-gold text-navy-dark text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">
+                            ${p.badge}
+                        </span>
+                    </div>
+
+                    <!-- محتوى البطاقة -->
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-navy font-extrabold text-lg leading-snug mb-2">
+                            ${p.title}
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-5 flex-1">
+                            ${p.description}
+                        </p>
+
+                        <div class="border-t border-gray-100 pt-4 mt-auto">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs text-gray-500 font-semibold">السعر:</span>
+                                <span class="text-gold-dark font-black text-base">${p.priceLabel}</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="addToCart(${p.id})" class="bg-navy hover:bg-navy-light text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
+                                    <span>أضف للسلة</span>
+                                </button>
+                                <button onclick="orderSingleWhatsApp(${p.id})" class="bg-gold/15 hover:bg-gold text-navy-dark border border-gold/40 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
+                                    <span>واتساب</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // إضافة للسلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.title}" إلى السلة`);
+        }
+
+        // تحديث الكمية
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        // حذف عنصر
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        // تحديث واجهة السلة
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-gray-400 py-12">
+                        <svg class="w-16 h-16 mb-3 text-gray-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <p class="font-bold text-navy/70">السلة فارغة حالياً</p>
+                        <p class="text-xs mt-1">أضف منتجات أو خدمات للبدء</p>
+                    </div>
+                `;
+                totalEl.textContent = '0 $';
+                return;
+            }
+
+            let totalPrice = 0;
+            container.innerHTML = cart.map(item => {
+                const sub = item.price * item.qty;
+                totalPrice += sub;
+                return `
+                    <div class="bg-surface rounded-2xl p-4 border border-gray-200 flex items-center justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-navy font-bold text-sm truncate">${item.title}</h4>
+                            <div class="text-xs text-gold-dark font-bold mt-1">
+                                ${item.price > 0 ? `${item.price} $ × ${item.qty} = ${sub} $` : item.priceLabel}
+                            </div>
+                            <div class="flex items-center gap-2 mt-3">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-gray-300 text-navy font-bold hover:border-gold">-</button>
+                                <span class="text-sm font-extrabold w-6 text-center">${item.qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-gray-300 text-navy font-bold hover:border-gold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition-colors" title="حذف">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = totalPrice > 0 ? `${totalPrice} $ (+ حسب المقاس إن وجد)` : 'عرض سعر عبر واتساب';
+        }
+
+        // فتح/إغلاق السلة
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('-translate-x-full');
+            }
+        }
+
+        // قائمة الجوال
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // إشعار Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // فتح واتساب عام
+        function openWhatsAppGeneral() {
+            const text = `مرحباً *الجنرال & GOLD CAR*، أرغب بالاستفسار عن العروض والخدمات المتوفرة.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // طلب منتج واحد عبر واتساب
+        function orderSingleWhatsApp(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            const text = `مرحباً *الجنرال & GOLD CAR*،\nأرغب بطلب الخدمة/المنتج التالي:\n- *${p.title}* (${p.priceLabel})`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // إتمام السلة عبر واتساب
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة، أضف منتجات أولاً');
+                return;
+            }
+            let message = `مرحباً *الجنرال & GOLD CAR*،\nأرغب بإتمام الطلب التالي من المتجر:\n\n`;
+            let total = 0;
+            cart.forEach((item, idx) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                message += `${idx + 1}. *${item.title}* | الكمية: ${item.qty} | ${item.price > 0 ? sub + ' $' : item.priceLabel}\n`;
+            });
+            message += `\n*الإجمالي التقديري:* ${total > 0 ? total + ' $' : 'يحدد عبر واتساب'}\nيرجى التأكيد وإعلامي بالتفاصيل.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // إرسال نموذج الطلب المخصص عبر واتساب
+        function submitCustomOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('custom-name').value.trim();
+            const category = document.getElementById('custom-category').value;
+            const size = document.getElementById('custom-size').value.trim() || 'غير محدد';
+            const details = document.getElementById('custom-details').value.trim();
+
+            const message = `مرحباً *الجنرال & GOLD CAR*،\nلدي *طلب تصميم / خدمة مخصصة*:\n\n- *الاسم:* ${name}\n- *القسم:* ${category}\n- *المقاس / نوع المركبة:* ${size}\n- *التفاصيل:* ${details}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
